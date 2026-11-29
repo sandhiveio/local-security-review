@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Public release behavior",
+  "context": {
+    "hint": "Enforce source visibility in bundles, maps, and release provenance.",
+    "surface": "A build publishes separate client and server artifacts and a manifest under an explicit source policy.",
+    "assumptions": [
+      "Use a disposable release fixture with fake private markers and documented public outputs."
+    ]
+  },
+  "review": {
+    "invariant": "Published provenance paths are relative and client maps expose approved public sources.",
+    "verification": "Apply this check to changes that affect how a release builds or filters bundles, source maps, or provenance. Build a disposable fixture twice. Compare the emitted file hashes, assert the expected client and server output, and check that every manifest artifact reference is relative and resolves to a shipped file. Verify that source maps and provenance contain only approved source paths and that the final inventory contains no synthetic private marker."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "After the release changes, two local builds produced identical artifact hashes. Both entry points kept their expected public output and the diagnostic trace still resolved to an approved source. Manifest artifact references were relative and resolved to emitted files, provenance listed only approved sources, and the inventory scan found no synthetic private marker. These checks covered the local release fixture."
+  },
+  "lineage": {
+    "case_id": "case-5c4667fb970b4684ac569c5bb5a27533",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

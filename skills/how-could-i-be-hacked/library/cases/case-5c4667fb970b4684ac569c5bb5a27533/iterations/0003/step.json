@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Mixed-visibility source maps",
+  "context": {
+    "hint": "Enforce source visibility in bundles, maps, and release provenance.",
+    "surface": "A build publishes separate client and server artifacts and a manifest under an explicit source policy.",
+    "assumptions": [
+      "Use a disposable release fixture with fake private markers and documented public outputs."
+    ]
+  },
+  "review": {
+    "invariant": "Removing private source metadata preserves the mapping of approved public sources.",
+    "verification": "Apply this check when a source map contains both approved and private sources. Build a disposable mixed-visibility fixture and verify that redaction preserves source indices. Assert that the map omits private names and contents. Compare the expected client and server output and use a diagnostic trace to confirm that an approved source location still resolves."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "On the local mixed-visibility fixture, redaction preserved source indices, both entry points kept their expected output, and the diagnostic trace still resolved to the approved renderer. The map omitted the private name and source content, and the manifest listed only approved sources. The ordinary staged fixture also passed its local acceptance checks after the change."
+  },
+  "lineage": {
+    "case_id": "case-5c4667fb970b4684ac569c5bb5a27533",
+    "iteration_id": "iteration-0003",
+    "previous_iteration_id": "iteration-0002"
+  }
+}
